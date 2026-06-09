@@ -1,0 +1,205 @@
+
+.rm-uP-link {
+  display: block;
+  position: relative;
+  z-index: 10;
+  height: fit-content;
+}
+
+.rm-link-img {
+  width: fit-content;
+}
+
+.rm-link-text {
+  width: 100%;
+  min-width: 0;
+}
+
+
+.gp-post-content {
+  position: relative;
+  border-bottom: dotted #fff 3px;
+}
+
+.link-cover {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+.gp-post-cover {
+  z-index: 10;
+  min-width: 0; 
+  padding: 10px;
+}
+
+.gp-post-cover > div {
+  min-width: 0;
+  margin-left:10px;
+}
+
+.gp-post-cover p {
+  margin-bottom:10px;
+}
+
+.gp_user_img {
+  width: 50px;
+  height: 49px;
+}
+
+.gp-post-user-name {
+  font-weight: bold;
+}
+
+
+.rm-main-cover {
+  position: relative;
+  padding: 10px;
+  padding-bottom: 0;
+}
+
+
+.rm-main-cover.flex-box  a {
+  display: block;
+  width: fit-content;
+  margin: 10px auto;
+  color: #fff;
+}
+
+.Wide-display .rm-main-cover.flex-box a:hover,
+.Middle-display .rm-main-cover.flex-box a:hover,
+.Narrow-display .rm-main-cover.flex-box a:active {
+  color: #681da8;
+}
+
+
+.rm-parent-post {
+  padding: 10px;
+  padding-bottom: 0;
+  border-radius: 0 0 20px 20px;
+  background-image: linear-gradient(145deg, #2e2e2e, #000000  90%);
+  color: #fff;
+}
+
+.rm-parent-post img {
+  border: solid #ffffff40 1px;
+}
+
+#rm-reply {
+  padding: 10px;
+  border-bottom: solid #000 1px;
+}
+
+
+#rm-reply > a {
+  width: fit-content;
+  color: red;
+}
+
+.Wide-display #rm-reply a:hover,
+.Middle-display #rm-reply a:hover,
+.Narrow-display #rm-reply a:active {
+  color: #681da8;
+}
+
+
+.rm-textarea-cover {
+  width: calc(100% - 50px);
+}
+
+#rmPostContent {
+  min-height: 15px;
+  max-height: 100px;
+}
+
+.rm-user-data div, .rm-textarea-cover {
+  margin-left: 10px;
+}
+
+.rm-user-data > div {
+  min-width: 0;
+}
+
+.rm-user-data > div p {
+  min-width: 0;
+}
+
+.rm-user-data p, .rm-textarea-cover p {
+  margin-bottom: 10px;
+}
+
+.rm-user-data a {
+  display: block;
+}
+
+.rm-user-data p {
+  color: #e3e3e3;
+}
+
+.rm-form-buttons > div {
+  width: 50%;
+}
+
+.rm-form-buttons > div button {
+  display: block;
+}
+
+.rm-user-name {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.rm-user-img {
+  width: 60px;
+  height: 59px;
+}
+
+.rm-form-user-img {
+  width: 50px;
+  height: 49px;
+}
+
+.rm-body-cover {
+  margin: 20px;
+}
+
+.rm-post-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.rm-nav {
+  height: 40px;
+}
+
+.rm-nav * {
+  height: 100%;
+  line-height: 40px;
+  font-size: 16px;
+}
+
+.rm-nav > div {
+  width: 50%;
+}
+
+.rm-nav i {
+  margin: 0 10px;
+}
+
+.rm-like-button {
+  width: 40px;
+}
+
+
+.Wide-display .rm-like-button:hover i,
+.Middle-display .rm-like-button:hover i,
+.Narrow-display .rm-like-button:active {
+  -webkit-text-stroke: 1px transparent !important;
+  color: #ff1a5b !important;
+}
+
+

@@ -1,0 +1,95 @@
+.profile-names {
+  height: fit-content;
+  padding: 10px;
+  opacity: 1;
+}
+
+.Wide-display .profile-names:hover,
+.Middle-display .profile-names:hover,
+.Narrow-display .profile-names:active {
+  opacity: 0.5;
+}
+
+.profile-names img {
+  width: 80px;
+  height: 79px;
+}
+
+.profile-names > div {
+  align-self: center;
+  width: calc(100% - 80px);
+  margin-left: 10px;
+}
+.profile-nick-name,
+.profile-user-name {
+  word-wrap: break-word;
+}
+
+.profile-nick-name {
+  word-wrap: break-word;
+  font-size: 30px;
+}
+
+#follow-countainer {
+  padding: 10px;
+}
+
+.followee-name-cover {
+  width: calc(100% - 50px);
+  align-self: center;
+}
+
+
+
+.post-display-selector {
+  position: sticky;
+  z-index: 34;
+  overflow: visible;
+  top: 0;
+  width: 100%;
+  height: 50px;
+}
+
+.post-display-selector > div {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(10px);
+}
+
+
+.post-display-selector button {
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  border-bottom: solid #000 1px;
+  background-color: #ffffff40;
+}
+
+.post-display-selector p {
+  width: fit-content;
+  height: fit-content;
+}
+
+.Wide-display .post-display-selector button:hover,
+.Middle-display .post-display-selector button:hover,
+.Narrow-display .post-display-selector button:active {
+  background-color: #ffffffdc;
+}
+
+
+#button-selector {
+  position: absolute;
+  overflow: hidden;
+  z-index: 10;
+  bottom: 3px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.BS-gradient {
+  position: absolute;
+
+  height: 100%;
+  background-image: linear-gradient(90deg, #6134e7, #2cd2f4, #2feda7);
+}

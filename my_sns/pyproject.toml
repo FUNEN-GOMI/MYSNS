@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "my-sns"
+version = "0.1.0"
+description = ""
+package-mode = false
+authors = ["None"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+flask = "2.3.3"
+psycopg = "3.1.18"
+sqlalchemy = "^2.0.36"
+flask-migrate = "^4.0.7"
+pytz = "^2024.2"
+flask-login = "^0.6.3"
+gunicorn = "^23.0.0"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

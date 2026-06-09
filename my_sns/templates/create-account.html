@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename = 'css/login_signup.css') }}"/>
+<h1>ユーザー登録</h1>
+<div class="account-form-cover flex-box">
+  <div>
+
+    
+    <form class="account-form" method="POST" enctype="multipart/form-data">
+      <div class="file-upload-cover justify-center flex-box">
+        <label for="fileUpload">
+        <img id="icon-preview" class="icon trans300" src=data-src data-src="{{url_for('static', filename='img/profile_img/' + 'upload.jpg')}}" alt="アカウントのアイコン"></label>
+        <input type="file" name="img" id="fileUpload" accept=".png, .jpg, .jpeg, .gif" onchange="preview(this)">
+      </div>
+      {% if result %}
+      <h2>{{ result }}</h2>
+      {% endif %}
+      <div>
+        <label for="user_name">ユーザー名を入力(変更できません)</label>
+        <input type="text" pattern="^[a-zA-Z0-9_]+$" name="user_name" id="user_name"  placeholder="50文字以内[a-z,A-Z,0-9,_]">
+      </div>
+      <div>
+        <label for="nick_name">ニックネームを入力(投稿した際に表示されます)</label>
+        <input type="text" name="nick_name" id="nick_name"  placeholder="50文字以内">
+      </div>
+      <div>
+        <label for="password">パスワードを入力<button type="button" class="pw-view" onclick="pwView()"><i class="view-eye fa-regular fa-eye"></i></button></label>
+        <input type="password" pattern="^[a-zA-Z0-9]+$" name="password" id="password" placeholder="[a-z,A-Z,0-9]">
+        
+      </div>
+      <button class="account-submit"><p>ユーザー登録</p></button>
+    </form>
+    <div class="otherLink justify-around flex-box">
+      <a href="/" role="button"><i class="fa-solid fa-house"></i>home</a>
+      <a href="/login" role="button">login</a>
+    </div>
+    
+  </div>
+  
+</div>
+
+
+
+<script src="{{ url_for('static', filename='js/create-account.js')}}" defer></script>
+
+{% endblock %}
