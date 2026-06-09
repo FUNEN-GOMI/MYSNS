@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename = 'css/index.css') }}"/>
+{% if current_user.is_authenticated %}
+<div class="post-display-selector">
+  <div class=" justify-around">
+    <button type="button" id="user-posts-display" class="trans300 justify-center"><p>ホーム</p></button>
+    <button type="button" id="user-likes-display" class="trans300 justify-center"><p>フォロー中の投稿</p></button>
+    <div id="button-selector" class="trans300"><div class="BS-gradient trans300"></div></div>
+  </div>
+</div>
+{% else %}
+<div class="post-display-selector">
+  <div class=" justify-around">
+    <button type="button" id="user-posts-display" class="trans300 justify-center"><p>リフレッシュ</p></button>
+    <div id="button-selector" class="trans300"><div class="BS-gradient trans300"></div></div>
+  </div>
+</div>
+{% endif %}
+
+  <div id="posts_container"></div>
+
+  
+  <script src="{{url_for('static', filename='js/index.js')}}"></script>
+  
+{% endblock %}

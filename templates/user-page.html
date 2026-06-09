@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename = 'css/user-page.css') }}"/>
+
+{% if user and user.user_name != "NotFound" %}
+<div class="profile-cover justify-center">
+  <div class="profile">
+    {% if user.user_name != current_user.user_name %}
+    <div class="follow-button-cover justify-right">
+      <button class="follow-button" type="button"></button>
+    </div>
+    {% endif %}
+    <div class="profile-names flex-box">
+      <img class="icon" src="{{url_for('static', filename='img/profile_img/'+ user.profile_img)}}" alt="ユーザーのプロフィール画像">
+      <div>
+        <p class="profile-nick-name">{{ user.nick_name }}</p>
+        <p class="profile-user-name">@{{ user.user_name }}</p>
+        <div class="flex-box profile-follow">
+          <a href="{{ url_for('follow_page', user_name=user.user_name ,value=0)}}" class="trans300"><small>{{ user.followee_counter }}フォロー中</small></a>
+          <a href="{{ url_for('follow_page', user_name=user.user_name ,value=1)}}" class="trans300"><small>{{ user.follower_counter }}フォロワー </small></a>
+
+        </div>
+      </div>
+    </div>
+    {% if user.profile_text %}
+    <p class="profile-text">{{ user.profile_text }}</p>
+    {% else %}
+    <p class="profile-text">自己紹介が設定されていません</p>
+    {% endif %}
+    <div class="justify-right">
+      <p>利用開始日:{{ user.created_at.strftime("%Y-%m-%d") }}</p>
+    </div>
+  </div>
+  {% if current_user and user.user_name == current_user.user_name %}
+  <button class="edit-button" type="button">編集</button>
+  {% endif %}
+</div>
+
+
+
+
+<!-- 投稿表示エリア -->
+
+<div class="post-display-selector">
+  <div class=" justify-around">
+    <button type="button" id="user-posts-display" class="trans300 justify-center"><p>ユーザーの投稿</p></button>
+    <button type="button" id="user-likes-display" class="trans300 justify-center"><p>いいねした投稿</p></button>
+    <div id="button-selector" class="trans300"><div class="BS-gradient trans300"></div></div>
+  </div>
+</div>
+
+<div id="up-posts-cover"></div>
+
+{% if current_user.user_name == user.user_name %}
+<!-- プロフィール編集エリア -->
+<div class="profile-edit-background justify-center" style="display: none;">
+  <div class="profile-edit">
+    <form class="account-edit-form" method="POST" enctype="multipart/form-data">
+      <div class="file-upload-cover justify-center flex-box">
+        <label for="fileUpload">
+        <img id="icon-preview" class="icon trans300" src=data-src data-src="{{url_for('static', filename='img/profile_img/' + user.profile_img)}}" alt="アカウントのアイコン"></label>
+        <input type="file" name="img" id="fileUpload" accept=".png, .jpg, .jpeg, .gif" onchange="preview(this, '[data-src]', 'data-src')">
+      </div>
+      {% if result %}
+      <h2>{{ result }}</h2>
+      {% endif %}
+      <div>
+        <label for="nick-name">ニックネーム</label>
+        <input type="text" name="nick-name" id="nick-name"  placeholder="50文字以内" value="{{user.nick_name}}">
+        <div class="justify-right">
+          <div class="counter-element nick-name-counter"></div>
+        </div>
+        
+      </div>
+      <div>
+        <label for="profile-text">自己紹介</label>
+        <textarea name="profile-text" id="profile-text" placeholder="自己紹介がありません">{% if user.profile_text %}{{ user.profile_text }}{% endif %}</textarea>
+        <div class="justify-right">
+          <div class="counter-element profile-text-counter"></div>
+        </div>
+      </div>  
+      <div class="justify-around">
+        <button id="prof-edit-cancel" type="button">キャンセル</button>
+        <button id="prof-edit-submit" type="button">変更を保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<script>
+const followCK = {{ follow_ck | tojson }};
+const userPageUserId = {{ user.user_id| default("null") | tojson }};
+const userPageUserName = {{ user.user_name| default("null") | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/user-page.js')}}" defer></script>
+
+{% else %}
+<div class="justify-center" style="width: 100%; height: 100%;">
+  <div>
+    <p style="margin: 20px 0;font-size: 20px; color: #de0000;">ユーザーが見つかりません</p>
+    <a href="/" style="display: block; width: 100%; text-align: center;">ホームへ戻る</a>
+</div>
+</div>
+{% endif %}
+{% endblock %}

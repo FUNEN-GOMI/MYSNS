@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename = 'css/follow.css') }}"/>
+<!-- プロフィール表示 -->
+<a href="{{ url_for('user_page', user_name=user.user_name)}}" class="profile-names flex-box trans300">
+  <img class="icon" src="{{url_for('static', filename='img/profile_img/'+ user.profile_img)}}" alt="ユーザーのプロフィール画像">
+  <div>
+    <p class="profile-nick-name">{{ user.nick_name }}</p>
+    <p class="profile-user-name">@{{ user.user_name }}</p>
+    
+  </div>
+</a>
+<div class="post-display-selector">
+  <div class=" justify-around">
+    <button type="button" id="user-posts-display" class="trans300 justify-center"><p>フォロ中</p></button>
+    <button type="button" id="user-likes-display" class="trans300 justify-center"><p>フォロワー</p></button>
+    <div id="button-selector" class="trans300"><div class="BS-gradient trans300"></div></div>
+  </div>
+</div>
+<div id="follow-countainer"></div>
+<script>
+  const followPageUserId = {{ user.user_id| default("null") | tojson }};
+  const URLvalue = {{ value| tojson }};
+</script>
+<script src="{{url_for('static', filename='js/follow.js')}}"></script>
+{% endblock %}
